@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>She Can Foundation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+      overflow:hidden;
+      padding:20px;
+    }
+
+    .background-circles div{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      animation: float 8s infinite ease-in-out;
+    }
+
+    .circle1{
+      width:200px;
+      height:200px;
+      top:10%;
+      left:5%;
+    }
+
+    .circle2{
+      width:150px;
+      height:150px;
+      bottom:10%;
+      right:10%;
+      animation-delay:2s;
+    }
+
+    .circle3{
+      width:100px;
+      height:100px;
+      top:20%;
+      right:25%;
+      animation-delay:4s;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .container{
+      width:400px;
+      background:rgba(255,255,255,0.25);
+      backdrop-filter:blur(15px);
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.2);
+      position:relative;
+      z-index:10;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h1{
+      text-align:center;
+      color:white;
+      margin-bottom:10px;
+      font-size:32px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:white;
+      margin-bottom:25px;
+      font-size:14px;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      font-size:15px;
+      background:rgba(255,255,255,0.8);
+      transition:0.3s;
+    }
+
+    input:focus,
+    textarea:focus{
+      transform:scale(1.02);
+      box-shadow:0 0 10px rgba(255,255,255,0.7);
+    }
+
+    textarea{
+      resize:none;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:white;
+      color:#ff4f81;
+      font-size:17px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:translateY(-3px);
+      background:#ff4f81;
+      color:white;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #successMessage{
+      margin-top:18px;
+      text-align:center;
+      font-weight:600;
+      color:white;
+    }
+
+    @media(max-width:480px){
+
+      .container{
+        width:100%;
+      }
+
+      h1{
+        font-size:26px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="background-circles">
+    <div class="circle1"></div>
+    <div class="circle2"></div>
+    <div class="circle3"></div>
+  </div>
+
+  <div class="container">
+
+    <h1>She Can Foundation</h1>
+
+    <p class="subtitle">
+      Empowering women through technology 💖
+    </p>
+
+    <form id="contactForm">
+
+      <div class="input-box">
+        <input type="text" id="name" placeholder="Enter Your Name">
+      </div>
+
+      <div class="input-box">
+        <input type="email" id="email" placeholder="Enter Your Email">
+      </div>
+
+      <div class="input-box">
+        <textarea id="message" rows="5" placeholder="Enter Your Message"></textarea>
+      </div>
+
+      <button type="submit">
+        Submit ✨
+      </button>
+
+    </form>
+
+    <p id="successMessage"></p>
+
+  </div>
+
+  <script>
+
+    const form = document.getElementById("contactForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function(event){
+
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+      if(name === ""){
+        successMessage.style.color = "yellow";
+        successMessage.innerText = "Please enter your name";
+        return;
+      }
+
+      if(!emailPattern.test(email)){
+        successMessage.style.color = "yellow";
+        successMessage.innerText = "Please enter a valid email";
+        return;
+      }
+
+      if(message.length < 10){
+        successMessage.style.color = "yellow";
+        successMessage.innerText = "Message should contain at least 10 characters";
+        return;
+      }
+
+      successMessage.style.color = "#ffffff";
+      successMessage.innerText = "✨ Form Submitted Successfully ✨";
+
+      form.reset();
+
+    });
+
+  </script>
+
+</body>
+</html>
